@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import type { Goal } from '../types'
-import { childLevel } from '../lib/meta'
 
 export interface CreatePayload {
   title: string
@@ -45,8 +44,7 @@ export default function CreateModal({ goals, initialParentId, onCreate, onClose 
   const [due, setDue] = useState('')
   const [parentId, setParentId] = useState<string | null>(initialParentId)
 
-  const level = childLevel(parentId ? goals.find((g) => g.id === parentId)?.level ?? null : null)
-  const noun = level === 'goal' ? 'goal' : level === 'subgoal' ? 'sub-goal' : 'task'
+  const noun = parentId ? 'subgoal' : 'goal'
 
   function submit() {
     if (!title.trim()) return
@@ -181,12 +179,12 @@ const createBtn: React.CSSProperties = {
   height: 40,
   padding: '0 18px',
   border: 'none',
-  background: 'oklch(0.6 0.2 25)',
+  background: 'oklch(0.6 0.14 152)',
   borderRadius: 10,
   cursor: 'pointer',
   fontFamily: "'IBM Plex Sans',sans-serif",
   fontSize: 13.5,
   fontWeight: 600,
   color: '#fff',
-  boxShadow: '0 3px 10px -2px oklch(0.6 0.2 25 / .5)',
+  boxShadow: '0 3px 10px -2px oklch(0.6 0.14 152 / .5)',
 }

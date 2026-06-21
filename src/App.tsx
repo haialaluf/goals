@@ -14,7 +14,7 @@ import '@xyflow/react/dist/style.css'
 
 import type { Goal } from './types'
 import { loadGoals, saveGoals, SEED_GOALS } from './lib/storage'
-import { LEVEL_META, arrangeLayout, childLevel, todayISO, uid } from './lib/meta'
+import { ACCENT, arrangeLayout, todayISO, uid } from './lib/meta'
 import GoalNodeCard, { type GoalNodeData } from './components/GoalNodeCard'
 import TopBar from './components/TopBar'
 import DetailPanel from './components/DetailPanel'
@@ -68,7 +68,7 @@ function Board() {
       goals
         .filter((g) => g.parentId && byId[g.parentId])
         .map((g) => {
-          const m = LEVEL_META[g.level]
+          const m = ACCENT
           const active = !!selectedId && (g.id === selectedId || g.parentId === selectedId)
           return {
             id: `${g.parentId}-${g.id}`,
@@ -119,7 +119,6 @@ function Board() {
     ({ title, desc, due, parentId }: CreatePayload) => {
       setGoals((prev) => {
         const parent = parentId ? prev.find((g) => g.id === parentId) ?? null : null
-        const level = childLevel(parent?.level ?? null)
         let x: number, y: number
         if (parent) {
           const siblings = prev.filter((g) => g.parentId === parent.id).length
@@ -133,7 +132,6 @@ function Board() {
         const next: Goal = {
           id: uid(),
           parentId: parentId ?? null,
-          level,
           title,
           desc,
           due,
@@ -282,9 +280,9 @@ function EmptyState({ onNew, onSeed }: { onNew: () => void; onSeed: () => void }
       }}
     >
       <svg width="168" height="116" viewBox="0 0 168 116" style={{ marginBottom: 26 }}>
-        <line x1="42" y1="58" x2="110" y2="30" stroke="oklch(0.85 0.03 25)" strokeWidth="2" />
+        <line x1="42" y1="58" x2="110" y2="30" stroke="oklch(0.85 0.05 152)" strokeWidth="2" />
         <line x1="42" y1="58" x2="110" y2="86" stroke="oklch(0.85 0.03 288)" strokeWidth="2" />
-        <circle cx="42" cy="58" r="15" fill="#fff" stroke="oklch(0.6 0.2 25)" strokeWidth="2.5" />
+        <circle cx="42" cy="58" r="15" fill="#fff" stroke="oklch(0.6 0.14 152)" strokeWidth="2.5" />
         <circle cx="120" cy="30" r="11" fill="#fff" stroke="oklch(0.55 0.16 288)" strokeWidth="2.5" />
         <circle cx="120" cy="86" r="11" fill="#fff" stroke="oklch(0.6 0.12 192)" strokeWidth="2.5" />
       </svg>
@@ -314,13 +312,13 @@ const emptyBtn: React.CSSProperties = {
   padding: '0 18px',
   border: 'none',
   borderRadius: 10,
-  background: 'oklch(0.6 0.2 25)',
+  background: 'oklch(0.6 0.14 152)',
   color: '#fff',
   fontFamily: "'IBM Plex Sans',sans-serif",
   fontSize: 14,
   fontWeight: 600,
   cursor: 'pointer',
-  boxShadow: '0 3px 10px -2px oklch(0.6 0.2 25 / .5)',
+  boxShadow: '0 3px 10px -2px oklch(0.6 0.14 152 / .5)',
 }
 const emptySeedBtn: React.CSSProperties = {
   height: 40,

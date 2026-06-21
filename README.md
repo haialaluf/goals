@@ -1,14 +1,14 @@
 # Goals
 
-A visual board for breaking big ambitions down into manageable pieces. Organize your work as a graph of **goals → subgoals → tasks**, drag the cards around an infinite canvas, track progress, and set due dates. Everything is saved locally in your browser.
+A visual board for breaking big ambitions down into manageable pieces. Organize your work as an unlimited **tree of goals** — every goal can have subgoals, which can have their own subgoals, to any depth. Drag the cards around an infinite canvas, track progress, and set due dates. Everything is saved locally in your browser.
 
 🔗 **Live app:** https://haialaluf.github.io/goals/
 
 ## Usage
 
 1. Open the [live app](https://haialaluf.github.io/goals/).
-2. Add a **goal**, then break it into **subgoals** and **tasks** from each card.
-3. Drag cards to arrange the graph; connected items show their parent/child links.
+2. Add a **goal**, then break it into **subgoals** from each card — and nest subgoals under those, as deep as you like.
+3. Drag cards to arrange the tree; connected items show their parent/child links.
 4. Click a card to open the detail panel and edit its title, description, due date, and progress.
 5. Use the search bar to filter cards. Your board is stored in the browser (localStorage) — no account needed.
 

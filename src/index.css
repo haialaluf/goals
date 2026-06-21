@@ -66,7 +66,7 @@ body {
 
 /* hover / interaction states */
 .gx-primary:hover {
-  background: oklch(0.55 0.2 25) !important;
+  background: oklch(0.55 0.14 152) !important;
 }
 .gx-secondary:hover {
   background: oklch(0.97 0.003 85) !important;
@@ -84,8 +84,8 @@ body {
   background: oklch(0.96 0.03 25) !important;
 }
 .gx-dashed:hover {
-  border-color: oklch(0.52 0.16 288) !important;
-  color: oklch(0.52 0.16 288) !important;
+  border-color: oklch(0.6 0.14 152) !important;
+  color: oklch(0.6 0.14 152) !important;
 }
 .gx-childrow:hover {
   background: oklch(0.98 0.003 85) !important;

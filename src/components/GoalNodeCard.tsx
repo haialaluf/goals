@@ -1,6 +1,6 @@
 import { Handle, Position, type NodeProps } from '@xyflow/react'
 import type { Goal } from '../types'
-import { LEVEL_META, formatShort, daysLeft } from '../lib/meta'
+import { ACCENT, formatShort, daysLeft } from '../lib/meta'
 
 export interface GoalNodeData {
   goal: Goal
@@ -20,7 +20,7 @@ const HANDLE_STYLE: React.CSSProperties = {
 
 export default function GoalNodeCard({ data, selected }: NodeProps) {
   const { goal, showProgress, showDesc } = data as GoalNodeData
-  const m = LEVEL_META[goal.level]
+  const m = ACCENT
   const left = daysLeft(goal.due)
   const soon = left !== null && left <= 14
   const dueColor = soon ? 'oklch(0.52 0.19 28)' : 'oklch(0.46 0.012 70)'
@@ -48,31 +48,19 @@ export default function GoalNodeCard({ data, selected }: NodeProps) {
       <Handle type="target" position={Position.Left} style={HANDLE_STYLE} isConnectable={false} />
       <Handle type="source" position={Position.Right} style={HANDLE_STYLE} isConnectable={false} />
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div
           style={{
-            fontFamily: "'IBM Plex Mono',monospace",
-            fontSize: 9.5,
-            letterSpacing: '.13em',
-            fontWeight: 500,
-            color: m.stripe,
+            fontFamily: "'Space Grotesk',sans-serif",
+            fontWeight: 600,
+            fontSize: 14.5,
+            lineHeight: 1.2,
+            color: 'oklch(0.26 0.012 70)',
           }}
         >
-          {m.label}
-        </span>
-        <span style={{ width: 7, height: 7, borderRadius: '50%', background: m.stripe, opacity: 0.9 }} />
-      </div>
-
-      <div
-        style={{
-          fontFamily: "'Space Grotesk',sans-serif",
-          fontWeight: 600,
-          fontSize: 14.5,
-          lineHeight: 1.2,
-          color: 'oklch(0.26 0.012 70)',
-        }}
-      >
-        {goal.title || 'Untitled'}
+          {goal.title || 'Untitled'}
+        </div>
+        <span style={{ flex: 'none', width: 7, height: 7, borderRadius: '50%', background: m.stripe, opacity: 0.9 }} />
       </div>
 
       {showDesc && goal.desc && (

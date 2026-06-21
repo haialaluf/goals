@@ -30,11 +30,11 @@ export default function TopBar({ query, onQuery, onNewGoal, onArrange, canArrang
             width: 28,
             height: 28,
             borderRadius: 8,
-            background: 'oklch(0.6 0.2 25)',
+            background: 'oklch(0.6 0.14 152)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 2px 6px -1px oklch(0.6 0.2 25 / .5)',
+            boxShadow: '0 2px 6px -1px oklch(0.6 0.14 152 / .5)',
           }}
         >
           <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: 15, color: '#fff' }}>
@@ -60,7 +60,7 @@ export default function TopBar({ query, onQuery, onNewGoal, onArrange, canArrang
             width: 210,
             height: 34,
             padding: '0 11px',
-            border: `1px solid ${focused ? 'oklch(0.6 0.2 25)' : 'oklch(0.91 0.004 80)'}`,
+            border: `1px solid ${focused ? 'oklch(0.6 0.14 152)' : 'oklch(0.91 0.004 80)'}`,
             borderRadius: 9,
             background: focused ? '#fff' : 'oklch(0.99 0.002 85)',
           }}
@@ -156,11 +156,11 @@ const primaryBtn: React.CSSProperties = {
   padding: '0 14px',
   border: 'none',
   borderRadius: 9,
-  background: 'oklch(0.6 0.2 25)',
+  background: 'oklch(0.6 0.14 152)',
   color: '#fff',
   fontFamily: "'IBM Plex Sans',sans-serif",
   fontSize: 13.5,
   fontWeight: 600,
   cursor: 'pointer',
-  boxShadow: '0 2px 6px -1px oklch(0.6 0.2 25 / .45)',
+  boxShadow: '0 2px 6px -1px oklch(0.6 0.14 152 / .45)',
 }

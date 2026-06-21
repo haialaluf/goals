@@ -1,11 +1,5 @@
 import type { Goal } from '../types'
-import {
-  LEVEL_META,
-  formatFull,
-  daysLeft,
-  statusOf,
-  addChildLabel,
-} from '../lib/meta'
+import { ACCENT, formatFull, daysLeft, statusOf } from '../lib/meta'
 
 interface Props {
   goal: Goal
@@ -39,7 +33,7 @@ export default function DetailPanel({
   onDelete,
   onClose,
 }: Props) {
-  const m = LEVEL_META[goal.level]
+  const m = ACCENT
   const left = daysLeft(goal.due)
 
   return (
@@ -59,21 +53,7 @@ export default function DetailPanel({
         animation: 'panelIn .18s ease',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 18px 0' }}>
-        <span
-          style={{
-            fontFamily: "'IBM Plex Mono',monospace",
-            fontSize: 10,
-            letterSpacing: '.13em',
-            fontWeight: 500,
-            color: m.stripe,
-            background: m.tint,
-            padding: '5px 9px',
-            borderRadius: 7,
-          }}
-        >
-          {m.label}
-        </span>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '16px 18px 0' }}>
         <button onClick={onClose} className="gx-icon" style={iconBtn} title="Close">
           ✕
         </button>
@@ -199,7 +179,7 @@ export default function DetailPanel({
         {/* children */}
         <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid oklch(0.93 0.004 80)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-            <div style={{ fontSize: 13, fontWeight: 600, color: 'oklch(0.34 0.012 70)' }}>Sub-goals & tasks</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: 'oklch(0.34 0.012 70)' }}>Subgoals</div>
             <div
               style={{
                 fontFamily: "'IBM Plex Mono',monospace",
@@ -217,7 +197,7 @@ export default function DetailPanel({
           {children.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
               {children.map((c) => {
-                const cm = LEVEL_META[c.level]
+                const cm = ACCENT
                 return (
                   <div key={c.id} onClick={() => onSelect(c.id)} className="gx-childrow" style={childRow}>
                     <span style={{ width: 8, height: 8, borderRadius: '50%', background: cm.stripe, flex: 'none' }} />
@@ -238,11 +218,9 @@ export default function DetailPanel({
             </div>
           )}
 
-          {goal.level !== 'task' && (
-            <button onClick={onAddChild} className="gx-dashed" style={dashedBtn}>
-              <span style={{ fontSize: 15, lineHeight: 1 }}>+</span> {addChildLabel(goal.level)}
-            </button>
-          )}
+          <button onClick={onAddChild} className="gx-dashed" style={dashedBtn}>
+            <span style={{ fontSize: 15, lineHeight: 1 }}>+</span> Add subgoal
+          </button>
         </div>
       </div>
 
