@@ -4,6 +4,7 @@ import {
   ReactFlowProvider,
   Background,
   BackgroundVariant,
+  useReactFlow,
   type Node,
   type Edge,
   type NodeChange,
@@ -13,7 +14,7 @@ import '@xyflow/react/dist/style.css'
 
 import type { Goal } from './types'
 import { loadGoals, saveGoals, SEED_GOALS } from './lib/storage'
-import { LEVEL_META, childLevel, todayISO, uid } from './lib/meta'
+import { LEVEL_META, arrangeLayout, childLevel, todayISO, uid } from './lib/meta'
 import GoalNodeCard, { type GoalNodeData } from './components/GoalNodeCard'
 import TopBar from './components/TopBar'
 import DetailPanel from './components/DetailPanel'
@@ -96,6 +97,15 @@ function Board() {
       }),
     )
   }, [])
+
+  const { fitView } = useReactFlow()
+  const arrange = useCallback(() => {
+    setGoals((prev) => {
+      const pos = arrangeLayout(prev)
+      return prev.map((g) => (pos[g.id] ? { ...g, x: pos[g.id].x, y: pos[g.id].y } : g))
+    })
+    queueMicrotask(() => fitView({ padding: 0.2, duration: 400 }))
+  }, [fitView])
 
   const patchSelected = useCallback(
     (patch: Partial<Goal>) => {
@@ -200,7 +210,13 @@ function Board() {
         background: 'oklch(0.985 0.003 85)',
       }}
     >
-      <TopBar query={query} onQuery={setQuery} onNewGoal={() => setModal({ open: true, parentId: null })} />
+      <TopBar
+        query={query}
+        onQuery={setQuery}
+        onNewGoal={() => setModal({ open: true, parentId: null })}
+        onArrange={arrange}
+        canArrange={goals.length > 0}
+      />
 
       <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
         <ReactFlow

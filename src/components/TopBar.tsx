@@ -4,9 +4,11 @@ interface Props {
   query: string
   onQuery: (q: string) => void
   onNewGoal: () => void
+  onArrange: () => void
+  canArrange: boolean
 }
 
-export default function TopBar({ query, onQuery, onNewGoal }: Props) {
+export default function TopBar({ query, onQuery, onNewGoal, onArrange, canArrange }: Props) {
   const [focused, setFocused] = useState(false)
   return (
     <header
@@ -81,6 +83,16 @@ export default function TopBar({ query, onQuery, onNewGoal }: Props) {
             }}
           />
         </div>
+        <button
+          onClick={onArrange}
+          disabled={!canArrange}
+          title="Arrange goals into evenly spaced columns by level"
+          className="gx-secondary"
+          style={{ ...arrangeBtn, opacity: canArrange ? 1 : 0.45, cursor: canArrange ? 'pointer' : 'default' }}
+        >
+          <span style={{ fontSize: 14, lineHeight: 1 }}>⊞</span>
+          Arrange
+        </button>
         <button onClick={onNewGoal} className="gx-primary" style={primaryBtn}>
           <span style={{ fontSize: 16, fontWeight: 500, lineHeight: 1 }}>+</span>
           New goal
@@ -119,6 +131,21 @@ const ghostBtn: React.CSSProperties = {
   fontSize: 13.5,
   fontWeight: 500,
   color: 'oklch(0.4 0.012 70)',
+}
+
+const arrangeBtn: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 6,
+  height: 34,
+  padding: '0 12px',
+  border: '1px solid oklch(0.91 0.004 80)',
+  borderRadius: 9,
+  background: '#fff',
+  color: 'oklch(0.4 0.012 70)',
+  fontFamily: "'IBM Plex Sans',sans-serif",
+  fontSize: 13.5,
+  fontWeight: 600,
 }
 
 const primaryBtn: React.CSSProperties = {

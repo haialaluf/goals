@@ -87,3 +87,58 @@ export function uid(): string {
     `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
   )
 }
+
+// --- Auto-layout -----------------------------------------------------------
+// Tidy-tree layout: each level becomes a column (left → right), every node
+// gets equal vertical spacing, and parents are centred over their children.
+const ARRANGE_X0 = 60 // left margin of the first column
+const ARRANGE_Y0 = 60 // top margin
+const ARRANGE_COL = 332 // horizontal gap between levels
+const ARRANGE_ROW = 132 // vertical gap between sibling rows
+
+interface Positioned {
+  id: string
+  parentId: string | null
+  x: number
+  y: number
+}
+
+/**
+ * Returns new x/y for every node so the goal tree is laid out with equal
+ * spacing and columns by depth. Order of roots/children follows current y,
+ * so a manual ordering is preserved while spacing is normalised.
+ */
+export function arrangeLayout<T extends Positioned>(nodes: T[]): Record<string, { x: number; y: number }> {
+  const byParent = new Map<string | null, T[]>()
+  for (const n of nodes) {
+    const key = n.parentId
+    const list = byParent.get(key) ?? []
+    list.push(n)
+    byParent.set(key, list)
+  }
+  // Keep existing visual order (top → bottom) within each sibling group.
+  for (const list of byParent.values()) list.sort((a, b) => a.y - b.y || a.x - b.x)
+
+  const pos: Record<string, { x: number; y: number }> = {}
+  let nextLeafRow = 0
+
+  const place = (node: T, depth: number): number => {
+    const x = ARRANGE_X0 + depth * ARRANGE_COL
+    const children = byParent.get(node.id) ?? []
+    let y: number
+    if (children.length === 0) {
+      y = ARRANGE_Y0 + nextLeafRow * ARRANGE_ROW
+      nextLeafRow += 1
+    } else {
+      const childYs = children.map((c) => place(c, depth + 1))
+      y = (childYs[0] + childYs[childYs.length - 1]) / 2
+    }
+    pos[node.id] = { x, y }
+    return y
+  }
+
+  const roots = byParent.get(null) ?? []
+  for (const root of roots) place(root, 0)
+
+  return pos
+}
